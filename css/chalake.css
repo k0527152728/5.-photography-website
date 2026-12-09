@@ -1,0 +1,95 @@
+
+
+/* עיצוב הכותרת הראשית */
+.haircut-gallery h1 {
+    color: var(--main-color);
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+/* עיצוב משפט הפתיחה */
+.gallery-subtitle {
+    color: var(--brown-color);
+    font-size: 19px;
+    margin-bottom: 35px;
+}
+
+
+/* מעטפת כל התמונות */
+.haircut-grid {
+        text-align: center;
+
+    column-count: 3; /* חלוקת הגלריה לשלוש עמודות */
+    column-gap: 15px; /* רווח בין העמודות */
+    width: 96%; /* רוחב הגלריה */
+    margin: 20px auto; /* מרכוז הגלריה והוספת רווח מסביבה */
+}
+
+/* עיצוב כל תמונה */
+.haircut-grid img {
+    width: 100%; /* התמונה תתפוס את כל רוחב העמודה */
+    height: auto; /* שמירה על הגובה המקורי ביחס לרוחב */
+    display: block; /* הצגת התמונה כבלוק */
+    margin-bottom: 15px; /* רווח מתחת לכל תמונה */
+    break-inside: avoid; /* מניעת פיצול התמונה בין עמודות */
+    border-radius: 4px; /* עיגול עדין של הפינות */
+}
+
+/* התאמה למסכים בינוניים */
+@media (max-width: 900px) {
+    .haircut-grid {
+        column-count: 2; /* שתי עמודות במסכים בינוניים */
+    }
+}
+
+/* התאמה לטלפונים */
+@media (max-width: 600px) {
+    .haircut-grid {
+        column-count: 1;
+    
+    }
+
+}
+
+
+/* אפקט הגדלה עדין כאשר עוברים עם העכבר */
+.haircut-grid img:hover {
+    transform: scale(1.03);
+}
+
+/* עיצוב אזור הכותרת העליונה */
+.gallery-header {
+    background-color: var(--main-color);
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* עיצוב שם הסטודיו */
+.gallery-header .logo {
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+}
+
+/* עיצוב קישור החזרה */
+.back-link {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+/* שינוי צבע הקישור במעבר עכבר */
+.back-link:hover {
+    color: var(--gold-color);
+}
+
+/* עיצוב תחתית העמוד */
+.gallery-foזשזoter {
+    background-color: var(--main-color);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+

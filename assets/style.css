@@ -1,0 +1,635 @@
+/* ==============================
+   צבעי האתר
+   ============================== */
+
+:root {
+    --main-color: #A72C3E;   /* צבע בורדו */
+    --gold-color: #D9B87B;   /* צבע זהב */
+    --white-color: #FFFFFF;  /* צבע לבן */
+    --brown-color: #70452F;  /* צבע חום */
+    --light-color: #F8F3ED;  /* צבע שמנת בהירה */
+}
+
+
+/* ==============================
+   הגדרות כלליות
+   ============================== */
+
+/* איפוס הגדרות ברירת המחדל של הדפדפן */
+* {
+    margin: 0;              /* ביטול המרווח החיצוני */
+    padding: 0;             /* ביטול המרווח הפנימי */
+    box-sizing: border-box; /* הכללת המרווחים והמסגרת בתוך גודל האלמנט */
+}
+
+/* הגדרות בסיסיות לכל האתר */
+body {
+    font-family: 'Heebo', sans-serif; /* בחירת הגופן */
+    color: var(--brown-color);        /* צבע הטקסט */
+    background-color: var(--white-color); /* צבע הרקע */
+    direction: rtl;                   /* כיוון כתיבה מימין לשמאל */
+}
+
+/* גלילה חלקה בין אזורי האתר */
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* ==============================
+   כותרת עליונה ותפריט ניווט
+   ============================== */
+
+/* עיצוב הכותרת העליונה */
+.site-header {
+    background-color: var(--main-color); /* רקע בורדו */
+    width: 100%;                         /* רוחב מלא */
+    padding: 18px 5%;                    /* רווח פנימי */
+    position: sticky;                    /* הכותרת נשארת בראש המסך בגלילה */
+    top: 0;                              /* הצמדה לחלק העליון */
+    z-index: 10;                         /* הצגת הכותרת מעל התוכן */
+}
+
+/* סידור הלוגו, התפריט וכפתור יצירת הקשר */
+.header-inner {
+    display: flex;                       /* הפעלת סידור Flex */
+    justify-content: space-between;      /* פיזור הפריטים לאורך השורה */
+    align-items: center;                 /* יישור הפריטים למרכז הגובה */
+    gap: 20px;                           /* רווח בין הפריטים */
+    width: 100%;                         /* רוחב מלא */
+}
+
+/* עיצוב הלוגו */
+.logo {
+    color: var(--white-color);           /* צבע לבן */
+    text-decoration: none;               /* הסרת קו תחתון */
+    font-size: 23px;                     /* גודל האותיות */
+    font-weight: 600;                    /* עובי האותיות */
+    white-space: nowrap;                 /* מניעת ירידת הלוגו לשורה נוספת */
+}
+
+/* סידור קישורי התפריט */
+.main-nav {
+    display: flex;                       /* הצגת הקישורים בשורה */
+    align-items: center;                 /* יישור הקישורים למרכז */
+    gap: 20px;                           /* רווח בין הקישורים */
+}
+
+/* עיצוב קישורי התפריט */
+.main-nav a {
+    color: var(--white-color);           /* צבע לבן */
+    text-decoration: none;               /* ללא קו תחתון */
+    font-size: 17px;                     /* גודל האותיות */
+    font-weight: 400;                    /* עובי רגיל */
+    padding-bottom: 8px;                 /* רווח מתחת לקישור */
+    transition: color 0.3s;              /* מעבר צבע הדרגתי */
+}
+
+/* שינוי צבע הקישור במעבר עכבר */
+.main-nav a:hover {
+    color: var(--gold-color);            /* צבע זהב */
+}
+
+/* הדגשת הקישור הפעיל */
+.main-nav a.active {
+    color: var(--gold-color);            /* צבע זהב */
+    border-bottom: 2px solid var(--gold-color); /* קו זהוב מתחת לקישור */
+}
+
+/* עיצוב נקודות ההפרדה */
+.nav-dot {
+    color: var(--gold-color);            /* צבע זהב */
+    font-size: 20px;                     /* גודל הנקודה */
+}
+
+/* עיצוב כפתור יצירת קשר */
+.contact-button {
+    color: var(--white-color);           /* צבע טקסט לבן */
+    text-decoration: none;               /* הסרת קו תחתון */
+    border: 1px solid var(--white-color); /* מסגרת לבנה */
+    padding: 9px 18px;                   /* רווח פנימי בכפתור */
+    border-radius: 3px;                  /* עיגול פינות */
+    white-space: nowrap;                 /* מניעת שבירת הטקסט */
+    transition: background-color 0.3s;   /* מעבר רקע הדרגתי */
+}
+
+/* שינוי מראה הכפתור במעבר עכבר */
+.contact-button:hover {
+    background-color: var(--white-color); /* רקע לבן */
+    color: var(--main-color);              /* טקסט בורדו */
+}
+
+
+/* ==============================
+   אזור הפתיחה עם הסרטון
+   ============================== */
+
+/* עיצוב אזור הפתיחה */
+.hero-section {
+    position: relative;                  /* נקודת ייחוס לאלמנטים שבתוכו */
+    min-height: 580px;                   /* גובה מינימלי */
+    display: flex;                       /* סידור באמצעות Flex */
+    align-items: center;                 /* מיקום התוכן במרכז הגובה */
+    justify-content: center;             /* מיקום התוכן במרכז הרוחב */
+    text-align: center;                  /* יישור הטקסט למרכז */
+    overflow: hidden;                    /* הסתרת תוכן שחורג מהאזור */
+    padding: 50px 5%;                    /* רווח פנימי */
+}
+
+/* עיצוב סרטון הרקע */
+.hero-video {
+    position: absolute;                  /* מיקום חופשי בתוך אזור הפתיחה */
+    top: 0;                              /* הצמדה לחלק העליון */
+    right: 0;                            /* הצמדה לצד ימין */
+    width: 100%;                         /* רוחב מלא */
+    height: 100%;                        /* גובה מלא */
+    object-fit: cover;                   /* מילוי האזור תוך שמירה על יחס התמונה */
+    z-index: 0;                          /* שכבה אחורית */
+}
+
+/* שכבה כהה מעל הסרטון */
+.hero-overlay {
+    position: absolute;                  /* מיקום מעל הסרטון */
+    inset: 0;                            /* מתיחה לכל ארבעת הצדדים */
+    background-color: rgba(0, 0, 0, 0.3); /* שכבה שחורה שקופה */
+    z-index: 1;                          /* מעל הסרטון */
+}
+
+/* התוכן שמופיע מעל הסרטון */
+.hero-content {
+    position: relative;                  /* מאפשר הצגה מעל השכבות האחרות */
+    z-index: 2;                          /* מעל שכבת ההצללה */
+    color: var(--white-color);           /* טקסט לבן */
+    max-width: 750px;                    /* הגבלת רוחב התוכן */
+    animation: appear 1.2s ease-in-out;   /* הפעלת אנימציית הופעה */
+}
+
+/* הכיתוב הקטן בפתיחה */
+.hero-small-title {
+    font-size: 22px;                     /* גודל האותיות */
+    margin-bottom: 12px;                 /* רווח מתחת לכיתוב */
+}
+
+/* הכותרת הראשית */
+.hero-content h1 {
+    font-size: 48px;                     /* גודל הכותרת */
+    margin-bottom: 18px;                 /* רווח מתחת לכותרת */
+}
+
+/* הטקסט שמתחת לכותרת */
+.hero-content p {
+    font-size: 22px;                     /* גודל הטקסט */
+    line-height: 1.5;                    /* רווח בין השורות */
+}
+
+/* כפתור באזור הפתיחה */
+.hero-button {
+    display: inline-block;               /* מאפשר עיצוב ככפתור */
+    margin-top: 25px;                    /* רווח מעל הכפתור */
+    padding: 12px 30px;                  /* רווח פנימי */
+    background-color: var(--gold-color); /* רקע זהב */
+    color: var(--white-color);           /* טקסט לבן */
+    text-decoration: none;               /* ללא קו תחתון */
+    border-radius: 3px;                  /* עיגול פינות */
+    transition: transform 0.3s;          /* מעבר הדרגתי */
+}
+
+/* הרמת הכפתור במעבר עכבר */
+.hero-button:hover {
+    transform: translateY(-4px);         /* הזזה של 4 פיקסלים למעלה */
+}
+
+
+/* ==============================
+   אזור קצת עליי
+   ============================== */
+
+/* עיצוב אזור קצת עליי */
+.about-section {
+    padding: 75px 8%;                    /* רווח פנימי */
+    background-color: var(--light-color); /* רקע שמנת */
+}
+
+/* כותרות האזורים באתר */
+.about-section h2,
+.gallery-section h2,
+.recommendations-section h2,
+.faq-section h2,
+.contact-section h2 {
+    color: var(--main-color);            /* צבע בורדו */
+    font-size: 34px;                     /* גודל הכותרת */
+    text-align: center;                  /* יישור למרכז */
+    margin-bottom: 25px;                 /* רווח מתחת לכותרת */
+}
+
+/* סידור תמונת הצלמת והטקסט */
+.about-container {
+    display: flex;                       /* הצבה זה לצד זה */
+    align-items: center;                 /* יישור אנכי למרכז */
+    justify-content: center;             /* מרכוז התוכן */
+    gap: 45px;                           /* רווח בין התמונה לטקסט */
+    max-width: 1100px;                   /* רוחב מקסימלי */
+    margin: 0 auto;                      /* מרכוז האזור */
+}
+
+/* הגבלת רוחב אזור התמונה */
+.about-image {
+    flex: 0 0 35%;                       /* התמונה תופסת 35% מרוחב השורה */
+    max-width: 350px;                    /* רוחב מקסימלי */
+}
+
+/* עיצוב התמונה */
+.about-image img {
+    width: 100%;                         /* רוחב מלא של אזור התמונה */
+    height: 380px;                       /* גובה התמונה */
+    object-fit: cover;                   /* התאמת התמונה למסגרת */
+    border-radius: 4px;                  /* עיגול פינות */
+    display: block;                      /* ביטול רווח מיותר מתחת לתמונה */
+}
+
+/* עיצוב הטקסט באזור קצת עליי */
+.about-text {
+    flex: 1;                             /* הטקסט תופס את המקום שנותר */
+    color: var(--brown-color);           /* צבע חום */
+    font-size: 19px;                     /* גודל הטקסט */
+    line-height: 1.5;                    /* רווח בין השורות */
+}
+
+/* הקטנת הרווח בין הפסקאות */
+.about-text p {
+    margin-bottom: 2px;                  /* רווח של 2 פיקסלים */
+}
+
+
+/* ==============================
+   אזור הגלריה
+   ============================== */
+
+/* עיצוב אזור הגלריה */
+.gallery-section {
+    background-color: var(--main-color); /* רקע בורדו */
+    padding: 60px 5%;                    /* רווח פנימי */
+    text-align: center;                  /* יישור התוכן למרכז */
+}
+
+/* כותרת הגלריה */
+.gallery-section h2 {
+    color: var(--white-color);           /* כותרת לבנה על רקע בורדו */
+    font-size: 34px;                     /* גודל הכותרת */
+    margin-bottom: 35px;                 /* רווח מתחת לכותרת */
+}
+
+/* משפט המשנה מתחת לכותרת */
+.section-subtitle {
+    text-align: center;                  /* יישור למרכז */
+    font-size: 18px;                     /* גודל הטקסט */
+    margin-bottom: 35px;                 /* רווח מתחת למשפט */
+    color: var(--white-color);           /* צבע לבן */
+}
+
+/* סידור תמונות הגלריה בשתי עמודות */
+.gallery-grid {
+    display: grid;                       /* הפעלת Grid */
+    grid-template-columns: repeat(2, 1fr); /* שתי עמודות שוות */
+    gap: 35px;                           /* רווח בין התמונות */
+    max-width: 1100px;                   /* רוחב מקסימלי */
+    margin: 0 auto;                      /* מרכוז הגלריה */
+}
+
+/* עיצוב כל כרטיס תמונה */
+.gallery-category {
+    position: relative;                  /* נקודת ייחוס לשם הקטגוריה */
+    display: block;                      /* הצגת הכרטיס כבלוק */
+    overflow: hidden;                    /* הסתרת חלקים שחורגים מהכרטיס */
+    text-decoration: none;               /* הסרת קו תחתון */
+    color: var(--white-color);           /* צבע הטקסט לבן */
+}
+
+/* קביעת גודל התמונות */
+.gallery-category img {
+    width: 100%;                         /* רוחב מלא */
+    height: 250px;                       /* גובה התמונה */
+    object-fit: cover;                   /* מילוי המסגרת תוך חיתוך עודפים */
+    display: block;                      /* ביטול רווח מתחת לתמונה */
+}
+
+/* הצגת שם הקטגוריה על גבי התמונה */
+.gallery-category span {
+    position: absolute;                  /* מיקום מעל התמונה */
+    bottom: 0;                           /* הצמדה לתחתית */
+    right: 0;                            /* הצמדה לצד ימין */
+    width: 100%;                         /* רוחב מלא */
+    padding: 15px;                       /* רווח פנימי */
+    background-color: rgba(0, 0, 0, 0.5); /* רקע שחור שקוף */
+    color: var(--white-color);           /* טקסט לבן */
+    font-size: 22px;                     /* גודל הכיתוב */
+    text-align: center;                  /* יישור למרכז */
+}
+
+
+/* ==============================
+   אזור ההמלצות
+   ============================== */
+
+/* עיצוב אזור ההמלצות */
+.recommendations-section {
+    padding: 75px 8%;                    /* רווח פנימי */
+    background-color: var(--light-color); /* רקע שמנת */
+}
+
+/* סידור כרטיסי ההמלצות בשלוש עמודות */
+.recommendations-grid {
+    display: grid;                       /* הפעלת Grid */
+    grid-template-columns: repeat(3, 1fr); /* שלוש עמודות שוות */
+    gap: 25px;                           /* רווח בין הכרטיסים */
+    max-width: 1100px;                   /* רוחב מקסימלי */
+    margin: 0 auto;                      /* מרכוז הכרטיסים */
+}
+
+/* עיצוב כרטיס המלצה */
+.recommendation-card {
+    background-color: var(--white-color); /* רקע לבן */
+    padding: 30px 25px;                  /* רווח פנימי */
+    text-align: center;                  /* יישור למרכז */
+    border-bottom: 3px solid var(--gold-color); /* פס זהב בתחתית */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06); /* צל עדין */
+}
+
+/* עיצוב סימן המרכאות */
+.quote-mark {
+    display: block;                      /* הצגת הסימן בשורה נפרדת */
+    color: var(--gold-color);           /* צבע זהב */
+    font-size: 55px;                    /* גודל הסימן */
+    line-height: 1;                     /* צמצום גובה השורה */
+}
+
+/* עיצוב תוכן ההמלצה */
+.recommendation-card p {
+    font-size: 17px;                    /* גודל הטקסט */
+    line-height: 1.7;                   /* רווח בין השורות */
+    margin-bottom: 20px;                /* רווח מתחת להמלצה */
+}
+
+/* עיצוב שם הלקוחה */
+.recommendation-card h3 {
+    color: var(--main-color);           /* צבע בורדו */
+    font-size: 17px;                    /* גודל האותיות */
+}
+
+
+/* ==============================
+   אזור שאלות ותשובות
+   ============================== */
+
+/* עיצוב אזור השאלות */
+.faq-section {
+    padding: 75px 8%;                   /* רווח פנימי */
+    max-width: 1000px;                  /* רוחב מקסימלי */
+    margin: 0 auto;                     /* מרכוז האזור */
+}
+
+/* עיצוב כל שאלה ותשובה */
+.faq-item {
+    padding: 20px;                      /* רווח פנימי */
+    border-bottom: 1px solid var(--gold-color); /* קו זהוב בתחתית */
+}
+
+/* עיצוב כותרת השאלה */
+.faq-item h3 {
+    color: var(--main-color);           /* צבע בורדו */
+    font-size: 20px;                    /* גודל הכותרת */
+    margin-bottom: 8px;                 /* רווח מתחת לכותרת */
+}
+
+/* עיצוב תשובת השאלה */
+.faq-item p {
+    font-size: 17px;                    /* גודל הטקסט */
+    line-height: 1.6;                   /* רווח בין השורות */
+}
+
+
+/* ==============================
+   אזור יצירת קשר
+   ============================== */
+
+/* עיצוב אזור יצירת הקשר */
+.contact-section {
+    padding: 75px 8%;                   /* רווח פנימי */
+    background-color: var(--light-color); /* רקע שמנת */
+}
+
+/* סידור שדות הטופס אחד מתחת לשני */
+.contact-form {
+    display: flex;                      /* הפעלת Flex */
+    flex-direction: column;             /* סידור בטור */
+    max-width: 550px;                   /* רוחב מקסימלי */
+    margin: 0 auto;                     /* מרכוז הטופס */
+    gap: 12px;                          /* רווח בין השדות */
+}
+
+/* עיצוב תוויות הטופס */
+.contact-form label {
+    color: var(--brown-color);         /* צבע חום */
+    font-weight: 600;                  /* כתב מודגש */
+}
+
+/* עיצוב שדות הטופס */
+.contact-form input,
+.contact-form textarea {
+    width: 100%;                       /* רוחב מלא */
+    padding: 13px;                     /* רווח פנימי */
+    border: 1px solid #D8C8B8;         /* מסגרת בגוון בז' */
+    border-radius: 3px;                /* עיגול פינות */
+    font-family: inherit;              /* שימוש בגופן של האתר */
+    font-size: 16px;                   /* גודל הטקסט */
+}
+
+/* שינוי מסגרת השדה בעת בחירה */
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;                     /* הסרת קו המתאר החיצוני */
+    border-color: var(--main-color);   /* שינוי המסגרת לבורדו */
+}
+
+/* עיצוב כפתורי הטופס */
+.contact-form button {
+    padding: 13px;                     /* רווח פנימי */
+    background-color: var(--main-color); /* רקע בורדו */
+    color: var(--white-color);         /* טקסט לבן */
+    border: none;                      /* ללא מסגרת */
+    border-radius: 3px;                /* עיגול פינות */
+    font-family: inherit;              /* שימוש בגופן האתר */
+    font-size: 17px;                   /* גודל הכיתוב */
+    cursor: pointer;                   /* הצגת סמן לחיץ */
+    transition: background-color 0.3s; /* מעבר צבע הדרגתי */
+}
+
+/* שינוי צבע הכפתור במעבר עכבר */
+.contact-form button:hover {
+    background-color: var(--brown-color); /* רקע חום */
+}
+
+/* עיצוב כפתור ניקוי הטופס */
+.contact-form .reset-button {
+    background-color: transparent;     /* רקע שקוף */
+    color: var(--main-color);          /* טקסט בורדו */
+    border: 1px solid var(--main-color); /* מסגרת בורדו */
+}
+
+
+/* ==============================
+   אזור תחתון
+   ============================== */
+
+/* עיצוב האזור התחתון של האתר */
+.site-footer {
+    background-color: var(--main-color); /* רקע בורדו */
+    color: var(--white-color);           /* טקסט לבן */
+    text-align: center;                  /* יישור למרכז */
+    padding: 30px 5%;                    /* רווח פנימי */
+    line-height: 2;                      /* רווח בין השורות */
+}
+
+/* עיצוב הקישורים בתחתית האתר */
+.site-footer a {
+    color: var(--gold-color);            /* צבע זהב */
+    text-decoration: none;               /* הסרת קו תחתון */
+}
+
+
+/* ==============================
+   אנימציה
+   ============================== */
+
+/* הגדרת שלבי האנימציה של אזור הפתיחה */
+@keyframes appear {
+    from {
+        opacity: 0;                      /* התחלה כשהתוכן שקוף */
+        transform: translateY(20px);     /* התחלה 20 פיקסלים מתחת למיקום */
+    }
+
+    to {
+        opacity: 1;                      /* סיום כשהתוכן גלוי */
+        transform: translateY(0);        /* חזרה למיקום המקורי */
+    }
+}
+
+
+/* ==============================
+   התאמה למסכים בינוניים
+   ============================== */
+
+/* ההגדרות פועלות כאשר רוחב המסך עד 900 פיקסלים */
+@media (max-width: 900px) {
+
+    /* מאפשר לכותרת לעבור לשורה נוספת */
+    .header-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* מאפשר לקישורי התפריט לעבור לשורה נוספת */
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* הקטנת כותרת הפתיחה */
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    /* הצגת ההמלצות בשתי עמודות */
+    .recommendations-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* ==============================
+   התאמה למסכים קטנים
+   ============================== */
+
+/* ההגדרות פועלות כאשר רוחב המסך עד 600 פיקסלים */
+@media (max-width: 600px) {
+
+    /* הקטנת הריווח בכותרת */
+    .site-header {
+        padding: 15px 4%;
+    }
+
+    /* הצבת חלקי הכותרת אחד מתחת לשני */
+    .header-inner {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    /* הקטנת הרווח בין קישורי התפריט */
+    .main-nav {
+        gap: 10px;
+    }
+
+    /* הקטנת טקסט הקישורים */
+    .main-nav a {
+        font-size: 14px;
+    }
+
+    /* הקטנת הלוגו */
+    .logo {
+        font-size: 21px;
+    }
+
+    /* הקטנת גובה אזור הפתיחה */
+    .hero-section {
+        min-height: 430px;
+    }
+
+    /* הקטנת הכותרת הראשית */
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    /* הקטנת הטקסט בפתיחה */
+    .hero-content p {
+        font-size: 18px;
+    }
+
+    /* הצבת התמונה והטקסט אחד מתחת לשני */
+    .about-container {
+        flex-direction: column;
+    }
+
+    /* התאמת רוחב התמונה */
+    .about-image {
+        width: 100%;
+        max-width: 300px;
+        flex-basis: auto;
+    }
+
+    /* הקטנת גובה התמונה */
+    .about-image img {
+        height: 330px;
+    }
+
+    /* הצגת ההמלצות בעמודה אחת */
+    .recommendations-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* הקטנת כותרות האזורים */
+    .about-section h2,
+    .gallery-section h2,
+    .recommendations-section h2,
+    .faq-section h2,
+    .contact-section h2 {
+        font-size: 28px;
+    }
+}
+
+
+/* התאמת הגלריה למסכים ברוחב עד 700 פיקסלים */
+@media (max-width: 700px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr); /* שתי עמודות */
+    }
+}

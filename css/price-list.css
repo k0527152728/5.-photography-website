@@ -1,0 +1,234 @@
+/* הגדרת מודל קופסה אחיד לכל האלמנטים */
+* { box-sizing: border-box; }
+
+/* צבעי דף המחירון */
+:root {
+    --price-burgundy: #A72C3E;
+    --price-gold: #D9B87B;
+    --price-brown: #70452F;
+    --price-cream: #FBF7F0;
+    --price-white: #FFFFFF;
+}
+
+/* עיצוב בסיסי של הדף */
+body {
+    margin: 0;
+    background: var(--price-cream);
+    color: var(--price-brown);
+    font-family: 'Heebo', Arial, sans-serif;
+}
+
+/* סרגל עליון */
+.price-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 18px 6%;
+    background: var(--price-burgundy);
+}
+
+/* לוגו האתר */
+.price-logo {
+    color: var(--price-white);
+    font-size: 25px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* סידור קישורי הניווט */
+.price-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+}
+
+/* מראה הקישורים */
+.price-nav a {
+    color: var(--price-white);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+/* צבע הקישורים במעבר עכבר */
+.price-nav a:hover { color: var(--price-gold); }
+
+/* רוחב ומרכוז אזור התוכן */
+.price-main {
+    width: 90%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+/* אזור הכותרת הראשית */
+.price-intro {
+    padding: 75px 20px 55px;
+    text-align: center;
+    animation: price-fade-in 0.8s ease both;
+}
+
+/* כיתוב קטן מעל הכותרת */
+.price-kicker {
+    margin: 0 0 12px;
+    color: var(--price-burgundy);
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+/* כותרת ראשית */
+.price-intro h1 {
+    margin: 0 0 16px;
+    color: var(--price-burgundy);
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 500;
+}
+
+/* טקסט הפתיחה */
+.price-intro > p:last-child { margin: 0; font-size: 19px; }
+
+/* אזור המחירון */
+.price-section { padding: 25px 0 70px; text-align: center; }
+
+/* כותרת אזור המחירון */
+.price-section h2 {
+    margin: 0 0 10px;
+    color: var(--price-burgundy);
+    font-size: 32px;
+    font-weight: 500;
+}
+
+/* תת-כותרת */
+.price-subtitle { margin: 0 0 35px; font-size: 17px; }
+
+/* סידור ארבעת הכרטיסים בשתי עמודות */
+.price-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    text-align: right;
+}
+
+/* העיצוב החיצוני של כרטיס */
+.price-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 390px;
+    padding: 30px;
+    border: 1px solid rgba(167, 44, 62, 0.18);
+    border-radius: 8px;
+    background: var(--price-white);
+    box-shadow: 0 8px 24px rgba(80, 45, 35, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* אפקט הרמה עדין לכרטיס */
+.price-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(80, 45, 35, 0.13);
+}
+
+/* מספר הכרטיס */
+.price-number { color: var(--price-gold); font-size: 15px; font-weight: 700; }
+
+/* כותרת סוג הצילום */
+.price-card h3 {
+    margin: 12px 0 8px;
+    color: var(--price-burgundy);
+    font-size: 27px;
+    font-weight: 500;
+}
+
+/* תיאור סוג הצילום */
+.price-card-top > p { margin: 0; line-height: 1.7; }
+
+/* אזור פרטי החבילה */
+.price-details {
+    margin: 22px 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(167, 44, 62, 0.18);
+}
+
+/* שורת המחיר */
+.price-value { margin: 0 0 12px; color: var(--price-burgundy); font-size: 19px; }
+
+/* צבע המחיר שממתין להשלמה */
+.price-value strong { color: var(--price-brown); }
+
+/* רשימת הפרטים */
+.price-details ul { margin: 0; padding-right: 20px; line-height: 1.9; }
+
+/* כפתור יצירת קשר */
+.price-card-button {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 11px 22px;
+    border: 1px solid var(--price-burgundy);
+    border-radius: 4px;
+    background: var(--price-burgundy);
+    color: var(--price-white);
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* מצב הכפתור במעבר עכבר */
+.price-card-button:hover {
+    background: var(--price-white);
+    color: var(--price-burgundy);
+}
+
+/* אזור יצירת הקשר התחתון */
+.price-note {
+    margin: 0 0 70px;
+    padding: 35px 20px;
+    border-top: 1px solid var(--price-gold);
+    border-bottom: 1px solid var(--price-gold);
+    text-align: center;
+}
+
+/* טקסט אזור יצירת הקשר */
+.price-note p { margin: 0 0 15px; font-size: 20px; }
+
+/* קישור יצירת קשר */
+.price-note a { color: var(--price-burgundy); font-weight: 700; }
+
+/* תחתית הדף */
+.price-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 6%;
+    background: var(--price-burgundy);
+    color: var(--price-white);
+}
+
+/* איפוס רווחי הפסקה בתחתית */
+.price-footer p { margin: 0; }
+
+/* קישור בתחתית */
+.price-footer a { color: var(--price-white); }
+
+/* אנימציית הופעה עדינה */
+@keyframes price-fade-in {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* התאמה למסכים בינוניים */
+@media (max-width: 800px) {
+    .price-grid { grid-template-columns: 1fr; }
+    .price-card { min-height: 0; }
+}
+
+/* התאמה למסכים קטנים */
+@media (max-width: 600px) {
+    .price-header, .price-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+    .price-nav { justify-content: center; gap: 14px; }
+    .price-intro { padding: 50px 10px 35px; }
+    .price-card { padding: 23px; }
+}
