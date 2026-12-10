@@ -1,0 +1,84 @@
+/* עיצוב כללי של אזור ההודעה */
+.success-section {
+    min-height: 100vh; /* גובה האזור יהיה לפחות בגובה המסך */
+    display: flex; /* מאפשר למרכז את התוכן */
+    justify-content: center; /* ממרכז את התוכן לרוחב */
+    align-items: center; /* ממרכז את התוכן לגובה */
+    padding: 30px; /* מוסיף רווח מסביב לתוכן */
+    background-color: var(--light-color); /* צבע הרקע הבהיר של האתר */
+    text-align: center; /* ממרכז את הטקסט */
+}
+
+/* הקופסה הלבנה שבתוכה מופיעה ההודעה */
+.success-card {
+    max-width: 550px; /* מגביל את רוחב הקופסה */
+    width: 100%; /* מאפשר לקופסה להתאים לרוחב המסך */
+    padding: 45px 30px; /* מוסיף רווח בתוך הקופסה */
+    background-color: var(--white-color); /* צבע הרקע של הקופסה */
+    border-radius: 15px; /* מעגל את פינות הקופסה */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* מוסיף צל עדין לקופסה */
+}
+
+/* סימן ההצלחה */
+.success-icon {
+    width: 65px; /* קובע את רוחב העיגול */
+    height: 65px; /* קובע את גובה העיגול */
+    margin: 0 auto 20px; /* ממקם את העיגול במרכז ומוסיף רווח מתחתיו */
+    display: flex; /* מאפשר למרכז את הסימן בתוך העיגול */
+    justify-content: center; /* ממרכז את הסימן לרוחב */
+    align-items: center; /* ממרכז את הסימן לגובה */
+    border-radius: 50%; /* הופך את הצורה לעיגול */
+    background-color: var(--main-color); /* צבע הרקע הבורדו של העיגול */
+    color: var(--white-color); /* צבע הסימן שבתוך העיגול */
+    font-size: 35px; /* גודל הסימן */
+}
+
+/* כותרת ההצלחה */
+.success-card h1 {
+    margin-bottom: 20px; /* מוסיף רווח מתחת לכותרת */
+    color: var(--main-color); /* צבע הכותרת */
+    font-size: 32px; /* גודל הכותרת */
+}
+
+/* הטקסט והחתימה */
+.success-message,
+.success-signature {
+    margin-bottom: 15px; /* מוסיף רווח מתחת לכל פסקה */
+    color: var(--brown-color); /* צבע הטקסט החום */
+    font-size: 18px; /* גודל האותיות */
+    line-height: 1.7; /* מרווח בין שורות הטקסט */
+}
+
+/* כפתור החזרה לאתר */
+.success-home-button {
+    display: inline-block; /* מאפשר לעצב את הקישור כמו כפתור */
+    margin-top: 20px; /* מוסיף רווח מעל הכפתור */
+    padding: 12px 30px; /* מוסיף רווח בתוך הכפתור */
+    background-color: var(--main-color); /* צבע הרקע הבורדו */
+    color: var(--white-color); /* צבע הטקסט הלבן */
+    text-decoration: none; /* מסיר את הקו שמתחת לקישור */
+    border-radius: 25px; /* מעגל את פינות הכפתור */
+    font-size: 18px; /* גודל הטקסט בכפתור */
+    transition: background-color 0.3s; /* יוצר מעבר חלק בשינוי צבע */
+}
+
+/* שינוי צבע הכפתור כשעוברים עליו עם העכבר */
+.success-home-button:hover {
+    background-color: var(--brown-color); /* משנה את צבע הכפתור לחום */
+}
+
+/* התאמה למסכים קטנים כמו טלפון */
+@media (max-width: 600px) {
+    .success-card {
+        padding: 30px 20px; /* מקטין את הרווחים בתוך הקופסה */
+    }
+
+    .success-card h1 {
+        font-size: 26px; /* מקטין את הכותרת */
+    }
+
+    .success-message,
+    .success-signature {
+        font-size: 16px; /* מקטין את הטקסט */
+    }
+}
