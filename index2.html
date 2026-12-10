@@ -30,13 +30,13 @@
         <div class="header-inner">
 
             <!-- שם הסטודיו שמשמש כלוגו וקישור לראש הדף -->
-            <a href="#home" class="logo">סטודיו רגעים</a>
+            <a href="index2.html" class="logo">סטודיו רגעים</a>
 
             <!-- תפריט הניווט הראשי -->
             <nav class="main-nav">
 
                 <!-- קישור לאזור הפתיחה -->
-                <a href="#home" class="active">בית</a>
+                <a href="#home" >בית</a>
 
                 <!-- נקודת הפרדה -->
                 <span class="nav-dot">·</span>
@@ -75,7 +75,7 @@
 
       
 <!-- אזור הפתיחה הראשי של האתר -->
-<section class="hero-section" id="home">
+<section class="hero-section" id="home" >
 
     <img src="assets/images/chalake/חלאקה (44).jpg" alt="תמונת רקע" class="hero-video"/>
     
@@ -96,7 +96,7 @@
         <p>צילום ילדים, ניו בורן ומשפחה באהבה גדולה</p>
 
         <!-- כפתור שמוביל לגלריה -->
-        <a href="#gallery" class="hero-button">בואו להתרגש</a>
+        <a href="pages/galery.html" class="hero-button">בואו להתרגש</a>
 
     </div>
 
@@ -104,31 +104,26 @@
 
 
 
-   
-        <h2>
-            רגעים מונצחים
-        </h2>
+<section class="gallery-section">
+    <h2>רגעים מונצחים</h2>
 
+    <div class="gallery-grid">
 
- <!-- תמונת גיל שנה וקישור לעמוד נפרד -->
         <a href="pages/first-birthday-gallery.html" class="gallery-category">
             <img src="assets/images/smash.jpg" alt="צילומי גיל שנה">
             <span>צילומי גיל שנה</span>
         </a>
 
-        <!-- תמונת חלאקה וקישור לעמוד נפרד -->
         <a href="pages/haircut-gallery.html" class="gallery-category">
             <img src="assets/images/chalace.jpg" alt="צילומי חלאקה">
             <span>צילומי חלאקה</span>
         </a>
 
-        <!-- תמונת סטודיו וקישור לעמוד נפרד -->
         <a href="pages/studio-gallery.html" class="gallery-category">
             <img src="assets/images/studio.jpg" alt="צילומי משפחה">
             <span>צילומי משפחה</span>
         </a>
 
-                <!-- תמונת סטודיו וקישור לעמוד נפרד -->
         <a href="pages/studio-gallery.html" class="gallery-category">
             <img src="assets/images/studio.jpg" alt="צילומי ניו בורן">
             <span>צילומי ניו בורן</span>
@@ -136,7 +131,6 @@
 
     </div>
 </section>
-
 
         <!-- אזור המלצות הלקוחות -->
         <section class="recommendations-section" id="recommendations">
@@ -219,6 +213,41 @@
                 <h3>האם צריך להביא אביזרים לצילומים?</h3>
                 <p>בסטודיו יש מגוון אביזרים ואקססוריז שמתאימים לצילומים.</p>
             </article>
+            <!-- שאלה רביעית -->
+<article class="faq-item">
+    <h3>כמה זמן נמשך יום צילום?</h3>
+    <p>משך הצילומים משתנה בהתאם לסוג הצילום ולחבילה שתבחרו.</p>
+</article>
+
+<!-- שאלה חמישית -->
+<article class="faq-item">
+    <h3>מתי מקבלים את התמונות?</h3>
+    <p>לאחר בחירת התמונות ועריכתן, תקבלו אותן בגלריה דיגיטלית.</p>
+</article>
+
+<!-- שאלה שישית -->
+<article class="faq-item">
+    <h3>האם אפשר להצטלם עם כל המשפחה?</h3>
+    <p>בהחלט! ניתן לשלב בצילומים הורים, ילדים ואחים וליצור מזכרת משפחתית מרגשת.</p>
+</article>
+
+<!-- שאלה שביעית -->
+<article class="faq-item">
+    <h3>האם אפשר לבחור את התמונות שאוהבים?</h3>
+    <p>כן, תוכלו לבחור את התמונות המועדפות עליכם מתוך התמונות שצולמו.</p>
+</article>
+
+<!-- שאלה שמינית -->
+<article class="faq-item">
+    <h3>מה כדאי ללבוש ליום הצילום?</h3>
+    <p>מומלץ לבחור בגדים נוחים ובצבעים שמשתלבים יפה יחד, בהתאם לסגנון הצילום.</p>
+</article>
+
+<!-- שאלה תשיעית -->
+<article class="faq-item">
+    <h3>האם ניתן להזמין צילומים לאירועים מיוחדים?</h3>
+    <p>כן, ניתן לתאם צילומים לאירועים ולרגעים מיוחדים כמו ימי הולדת, חלאקה ומפגשים משפחתיים.</p>
+</article>
 
         </section>
 
@@ -254,7 +283,7 @@
                 <input type="tel" id="phone" name="phone" placeholder="מספר הטלפון שלך" required>
 
                 <!-- תווית לשדה ההודעה -->
-                <label for="message">במה אפשר לעזור?</label>
+                <label for="message"> כמה מילים לומר לי</label>
 
                 <!-- אזור לכתיבת הודעה -->
                 <textarea id="message" name="message" placeholder="כתבו לי כאן..." rows="5"></textarea>
@@ -276,10 +305,10 @@
 
         <!-- שם הסטודיו -->
         <p>סטודיו רגעים | ריקי קליין</p>
-    
-        <p>מייל:regaim@gmail.com</p>
-        <p>טלפון: 0548543042</p>
 
+
+        <a href="tel:0548543042" >טלפון: 0548543042</a>
+        
         <!-- זכויות יוצרים -->
         <p>כל הזכויות שמורות © 2026</p>
 

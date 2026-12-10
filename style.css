@@ -44,8 +44,8 @@ html {
     position: sticky; /* השארת הכותרת בחלק העליון בגלילה */
     top: 0; /* הצמדת הכותרת לחלק העליון */
     z-index: 10; /* הצגת הכותרת מעל אזורים אחרים */
-    
     box-sizing: border-box; /* כולל את הרווח הפנימי בתוך הרוחב */
+    height: 80px; /* גובה הכותרת */
 
 }
 
@@ -118,6 +118,16 @@ html {
     background-color: var(--white-color); /* הפיכת הרקע ללבן */
     color: var(--main-color); /* שינוי צבע הטקסט לבורדו */
 }
+/* קו תחתי ללשונית לקוחות ממליצים */
+body:has(#recommendations:target) .main-nav a[href="#recommendations"] {
+    color: var(--gold-color); /* צבע הטקסט */
+    border-bottom: 2px solid var(--gold-color); /* הקו התחתי */
+}
+
+body:has(#home:target) .main-nav a[href="#home"] {
+    color: var(--gold-color); /* צבע הטקסט */
+    border-bottom: 2px solid var(--gold-color); /* הקו התחתי */
+}
 
 
 /* =========================================
@@ -127,7 +137,7 @@ html {
 /* הגדרת אזור הפתיחה */
 .hero-section {
     position: relative; /* מאפשר למקם שכבות בתוך האזור */
-    min-height: 580px; /* גובה מינימלי של האזור */
+    min-height: 700px; /* גובה מינימלי של האזור */
     display: flex; /* סידור התוכן באמצעות Flex */
     align-items: center; /* מיקום התוכן במרכז הגובה */
     justify-content: center; /* מיקום התוכן במרכז הרוחב */
@@ -139,12 +149,11 @@ html {
 /* עיצוב סרטון הרקע */
 .hero-video {
     position: absolute; /* מיקום הסרטון מאחורי התוכן */
-    /* top: 0; */ /* מיקום הסרטון מלמעלה — כרגע מבוטל */
-    /* right: 0; */ /* מיקום הסרטון מימין — כרגע מבוטל */
+     top: 0px;  /* מיקום הסרטון מלמעלה — כרגע מבוטל */
+     right: 0;  /* מיקום הסרטון מימין — כרגע מבוטל */
     width: 100%; /* רוחב מלא */
     height: 100%; /* גובה מלא */
     object-fit: cover; /* מילוי האזור בלי לעוות את הסרטון */
-    z-index: 0; /* הצבת הסרטון בשכבה האחורית */
 }
 
 /* שכבה כהה מעל סרטון הרקע */
@@ -220,7 +229,8 @@ html {
 .gallery-section h2,
 .recommendations-section h2,
 .faq-section h2,
-.contact-section h2 {
+.contact-section h2
+.gallery-grid h2 {
     color: var(--main-color); /* צבע הכותרות */
     font-size: 34px; /* גודל הכותרות */
     text-align: center; /* יישור הכותרות למרכז */
@@ -270,110 +280,58 @@ html {
    5. אזור הגלריה
    ========================================= */
 
-/* עיצוב אזור הגלריה */
-.gallery-section {
-    padding: 75px 8%; /* רווח פנימי באזור הגלריה */
-    text-align: center; /* יישור התוכן למרכז */
-}
-
-/* עיצוב משפטי המשנה מתחת לכותרות */
-.section-subtitle {
-    text-align: center; /* יישור הטקסט למרכז */
-    font-size: 18px; /* גודל הטקסט */
-    margin-bottom: 35px; /* רווח מתחת לטקסט */
-    color: var(--brown-color); /* צבע הטקסט */
-}
-
-/* סידור תמונות הגלריה ברשת */
-.gallery-grid {
-    display: grid; /* הצגת התמונות במבנה של רשת */
-    grid-template-columns: repeat(3, 1fr); /* יצירת שלוש עמודות שוות */
-    gap: 15px; /* רווח בין התמונות */
-    max-width: 1100px; /* רוחב מרבי של הגלריה */
-    margin: 0 auto; /* מיקום הגלריה במרכז */
-}
-
-/* עיצוב תמונות הגלריה */
-.gallery-grid img {
-    width: 100%; /* התאמת התמונה לרוחב התא */
-    height: 300px; /* גובה התמונות */
-    object-fit: cover; /* מילוי המסגרת בלי לעוות את התמונה */
-    border-radius: 3px; /* עיגול קל של הפינות */
-    transition: transform 0.4s, filter 0.4s; /* מעבר הדרגתי בהגדלה ובבהירות */
-}
-
-/* אפקט לתמונות במעבר עכבר */
-.gallery-grid img:hover {
-    transform: scale(1.03); /* הגדלה קלה של התמונה */
-    filter: brightness(0.9); /* הכהיה קלה של התמונה */
-}
-
-/* הגדרות נוספות לאזור הגלריה */
+/* אזור הגלריה */
 .gallery-section {
     background-color: var(--main-color); /* צבע רקע בורדו */
     padding: 60px 5%; /* רווח פנימי באזור הגלריה */
     text-align: center; /* יישור התוכן למרכז */
 }
 
-/* עיצוב כותרת הגלריה */
+/* כותרת הגלריה */
 .gallery-section h2 {
     color: var(--white-color); /* צבע הכותרת */
     font-size: 34px; /* גודל הכותרת */
     margin-bottom: 35px; /* רווח מתחת לכותרת */
 }
 
-/* סידור התמונות בגלריה בשתי עמודות */
+/* סידור הכרטיסים בשתי עמודות */
 .gallery-grid {
-    display: grid; /* הצגת התמונות במבנה של רשת */
+    display: grid; /* הצגת הכרטיסים ברשת */
     grid-template-columns: repeat(2, 1fr); /* יצירת שתי עמודות שוות */
-    gap: 35px; /* רווח בין התמונות */
+    gap: 35px; /* רווח בין הכרטיסים */
+    max-width: 1100px; /* הגבלת רוחב הגלריה */
+    margin: 0 auto; /* מיקום הגלריה במרכז */
 }
 
-/* עיצוב כרטיס תמונה בגלריה */
+/* עיצוב כרטיסי הגלריה */
 .gallery-category {
-    position: relative; /* מאפשר למקם טקסט מעל התמונה */
+    position: relative; /* מאפשר למקם את הכיתוב מעל התמונה */
     display: block; /* הצגת הכרטיס כבלוק */
-    overflow: hidden; /* הסתרת חלקים שחורגים מגבולות הכרטיס */
-    text-decoration: none; /* הסרת קו תחתון */
-}
-
-/* קביעת גודל תמונות הקטגוריות */
-.gallery-category img {
-    width: 100%; /* התאמת התמונה לרוחב הכרטיס */
-    height: 250px; /* גובה התמונה */
-    object-fit: cover; /* מילוי המסגרת בלי לעוות את התמונה */
-    display: block; /* הצגת התמונה כבלוק */
-}
-
-/* הצגת שם הקטגוריה על גבי התמונה */
-.gallery-category span {
-    position: absolute; /* מיקום הטקסט מעל התמונה */
-    bottom: 0; /* הצמדת הטקסט לתחתית התמונה */
-    right: 0; /* הצמדת הטקסט לצד ימין */
-    width: 100%; /* רוחב מלא של התמונה */
-    padding: 15px; /* רווח פנימי סביב הטקסט */
-    background-color: rgba(0, 0, 0, 0.5); /* רקע שחור שקוף */
-    color: white; /* צבע הטקסט */
-    font-size: 22px; /* גודל האותיות */
-    text-align: center; /* יישור הטקסט למרכז */
-}
-
-/* עיצוב הקישורים לקטגוריות בגלריה */
-.gallery-category {
-    display: inline-block; /* הצגת הקישור כבלוק בשורה */
-    color: var(--white-color); /* צבע הטקסט */
+    overflow: hidden; /* מניעת חריגה של התמונה מגבולות הכרטיס */
+    text-decoration: none; /* הסרת קו תחתון מהקישור */
     border: 1px solid var(--gold-color); /* מסגרת זהובה */
-    padding: 18px 30px; /* רווח פנימי */
-    margin: 10px; /* רווח חיצוני */
-    text-decoration: none; /* הסרת קו תחתון */
-    font-size: 22px; /* גודל האותיות */
-    transition: background-color 0.3s, color 0.3s; /* מעבר הדרגתי בצבעים */
 }
 
-/* שינוי עיצוב הקטגוריה במעבר עכבר */
-.gallery-category:hover {
-    background-color: var(--gold-color); /* צבע רקע זהוב */
-    color: var(--main-color); /* צבע טקסט בורדו */
+/* עיצוב התמונות */
+.gallery-category img {
+    display: block; /* מניעת רווח מיותר מתחת לתמונה */
+    width: 100%; /* התאמת התמונה לרוחב הכרטיס */
+    height: 250px; /* גובה אחיד לתמונות */
+    object-fit: cover; /* מילוי המסגרת בלי לעוות את התמונה */
+}
+
+/* עיצוב הכיתוב על גבי התמונה */
+.gallery-category span {
+    position: absolute; /* מיקום הכיתוב מעל התמונה */
+    bottom: 0; /* הצמדת הכיתוב לתחתית התמונה */
+    right: 0; /* הצמדת הכיתוב לצד ימין */
+    width: 100%; /* רוחב מלא של הכרטיס */
+    box-sizing: border-box; /* הכללת הרווח הפנימי בתוך הרוחב */
+    padding: 15px; /* רווח פנימי סביב הכיתוב */
+    background-color: rgba(0, 0, 0, 0.5); /* רקע שחור שקוף */
+    color: var(--white-color); /* צבע הכיתוב */
+    font-size: 22px; /* גודל האותיות */
+    text-align: center; /* יישור הכיתוב למרכז */
 }
 
 
