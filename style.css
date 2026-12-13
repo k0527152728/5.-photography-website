@@ -10,6 +10,13 @@
     --brown-color: #70452F; /* צבע חום */
     --light-color: #F8F3ED; /* צבע רקע בהיר */
 }
+/* חיבור קובץ הפונט המקומי לאתר */
+@font-face {
+    font-family: 'Heebo'; /* הגדרת שם הפונט שבו נשתמש באתר */
+    src: url('assets/Heebo-VariableFont_wght.ttf') format('truetype'); /* הגדרת מיקום קובץ הפונט וסוגו */
+    font-weight: 100 900; /* הגדרת טווח המשקלים הנתמכים בפונט */
+    font-style: normal; /* הגדרת הפונט כרגיל ולא נטוי */
+}
 
 /* איפוס מרווחים והגדרת חישוב גדלים */
 * {
@@ -109,7 +116,7 @@ html {
     border: 1px solid var(--white-color); /* מסגרת לבנה */
     padding: 9px 18px; /* רווח פנימי בכפתור */
     border-radius: 3px; /* עיגול קל של הפינות */
-    white-space: nowrap; /* מניעת ירידת הטקסט לשורה נוספת */
+    white-space: nowrap;  /* מניעת ירידת הטקסט לשורה נוספת */
     transition: background-color 0.3s; /* מעבר הדרגתי בצבע הרקע */
 }
 
@@ -229,7 +236,7 @@ body:has(#home:target) .main-nav a[href="#home"] {
 .gallery-section h2,
 .recommendations-section h2,
 .faq-section h2,
-.contact-section h2
+.contact-section h2,
 .gallery-grid h2 {
     color: var(--main-color); /* צבע הכותרות */
     font-size: 34px; /* גודל הכותרות */
@@ -551,10 +558,7 @@ body:has(#home:target) .main-nav a[href="#home"] {
         font-size: 38px; /* גודל הכותרת במסך בינוני */
     }
 
-    /* הצגת שתי עמודות בגלריה */
-    .gallery-grid {
-        grid-template-columns: repeat(2, 1fr); /* יצירת שתי עמודות שוות */
-    }
+
 
     /* הצגת שתי עמודות באזור ההמלצות */
     .recommendations-grid {
@@ -574,6 +578,8 @@ body:has(#home:target) .main-nav a[href="#home"] {
     .site-header {
         padding: 15px 4%; /* הקטנת הרווח הפנימי בכותרת */
     }
+    
+   
 
     /* סידור התפריט בטור */
     .header-inner {
@@ -701,12 +707,7 @@ body:has(#home:target) .main-nav a[href="#home"] {
     text-align: center; /* יישור הטקסט למרכז */
 }
 
-/* התאמת הגלריה למסכים ברוחב עד 700 פיקסלים */
-@media (max-width: 700px) {
-    .gallery-grid {
-        grid-template-columns: repeat(2, 1fr); /* הצגת שתי עמודות שוות */
-    }
-}
+
 
 /* הגדרות נוספות לכותרת הגלריה */
 .gallery-section h2 {

@@ -1,234 +1,296 @@
 /* הגדרת מודל קופסה אחיד לכל האלמנטים */
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box; /* כולל את ה-padding וה-border בתוך הרוחב והגובה של האלמנט */
+}
 
 /* צבעי דף המחירון */
 :root {
-    --price-burgundy: #A72C3E;
-    --price-gold: #D9B87B;
-    --price-brown: #70452F;
-    --price-cream: #FBF7F0;
-    --price-white: #FFFFFF;
+    --price-burgundy: #A72C3E; /* הגדרת משתנה לצבע בורדו */
+    --price-gold: #D9B87B; /* הגדרת משתנה לצבע זהב */
+    --price-brown: #70452F; /* הגדרת משתנה לצבע חום */
+    --price-cream: #FBF7F0; /* הגדרת משתנה לצבע שמנת */
+    --price-white: #FFFFFF; /* הגדרת משתנה לצבע לבן */
 }
 
 /* עיצוב בסיסי של הדף */
 body {
-    margin: 0;
-    background: var(--price-cream);
-    color: var(--price-brown);
-    font-family: 'Heebo', Arial, sans-serif;
+    margin: 0; /* ביטול הרווח החיצוני שהדפדפן מוסיף כברירת מחדל */
+    background: var(--price-cream); /* הגדרת צבע הרקע של הדף באמצעות המשתנה */
+    color: var(--price-brown); /* הגדרת צבע הטקסט הכללי באמצעות המשתנה */
+    font-family: 'Heebo', Arial, sans-serif; /* בחירת הגופן Heebo, ואם אינו זמין מעבר ל-Arial או לגופן sans-serif */
 }
 
 /* סרגל עליון */
 .price-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 24px;
-    padding: 18px 6%;
-    background: var(--price-burgundy);
+    display: flex; /* סידור האלמנטים בתוך הסרגל באמצעות Flex */
+    justify-content: space-between; /* הצמדת האלמנטים לשני הצדדים עם רווח ביניהם */
+    align-items: center; /* יישור האלמנטים למרכז מבחינה אנכית */
+    gap: 24px; /* קביעת רווח של 24 פיקסלים בין האלמנטים */
+    padding: 18px 6%; /* יצירת רווח פנימי של 18 פיקסלים למעלה ולמטה ו-6% בצדדים */
+    background: var(--price-burgundy); /* הגדרת צבע הרקע של הסרגל לבורדו */
 }
 
 /* לוגו האתר */
 .price-logo {
-    color: var(--price-white);
-    font-size: 25px;
-    font-weight: 600;
-    text-decoration: none;
+    color: var(--price-white); /* הגדרת צבע הטקסט ללבן */
+    font-size: 25px; /* קביעת גודל הגופן ל-25 פיקסלים */
+    font-weight: 600; /* קביעת עובי גופן מודגש יחסית */
+    text-decoration: none; /* ביטול הקו התחתון של הקישור */
 }
 
 /* סידור קישורי הניווט */
 .price-nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 24px;
+    display: flex; /* סידור קישורי הניווט בשיטת Flex */
+    flex-wrap: wrap; /* מאפשר לקישורים לעבור לשורה נוספת כשאין מספיק מקום */
+    align-items: center; /* יישור הקישורים למרכז מבחינה אנכית */
+    gap: 24px; /* קביעת רווח של 24 פיקסלים בין הקישורים */
 }
 
 /* מראה הקישורים */
 .price-nav a {
-    color: var(--price-white);
-    text-decoration: none;
-    transition: color 0.3s ease;
+    color: var(--price-white); /* הגדרת צבע הקישורים ללבן */
+    text-decoration: none; /* הסרת הקו התחתון מהקישורים */
+    transition: color 0.3s ease; /* יצירת מעבר הדרגתי של צבע הקישור במשך 0.3 שניות */
 }
 
 /* צבע הקישורים במעבר עכבר */
-.price-nav a:hover { color: var(--price-gold); }
+.price-nav a:hover {
+    color: var(--price-gold); /* שינוי צבע הקישור לזהב כאשר עוברים עליו עם העכבר */
+}
 
 /* רוחב ומרכוז אזור התוכן */
 .price-main {
-    width: 90%;
-    max-width: 1180px;
-    margin: 0 auto;
+    width: 90%; /* קביעת רוחב אזור התוכן ל-90% מרוחב המסך */
+    max-width: 1180px; /* הגבלת הרוחב המרבי ל-1180 פיקסלים */
+    margin: 0 auto; /* ביטול רווח אנכי ומרכוז האזור באמצעות שוליים אוטומטיים בצדדים */
 }
 
 /* אזור הכותרת הראשית */
 .price-intro {
-    padding: 75px 20px 55px;
-    text-align: center;
-    animation: price-fade-in 0.8s ease both;
+    padding: 75px 20px 55px; /* יצירת רווח פנימי: 75 למעלה, 20 בצדדים ו-55 למטה */
+    text-align: center; /* יישור הטקסט למרכז */
+    animation: price-fade-in 0.8s ease both; /* הפעלת אנימציית הופעה במשך 0.8 שניות */
 }
 
 /* כיתוב קטן מעל הכותרת */
 .price-kicker {
-    margin: 0 0 12px;
-    color: var(--price-burgundy);
-    font-size: 18px;
-    letter-spacing: 2px;
+    margin: 0 0 12px; /* ביטול השוליים למעלה ובצדדים והוספת 12 פיקסלים למטה */
+    color: var(--price-burgundy); /* הגדרת צבע הכיתוב לבורדו */
+    font-size: 18px; /* קביעת גודל הגופן ל-18 פיקסלים */
+    letter-spacing: 2px; /* הוספת רווח של 2 פיקסלים בין האותיות */
 }
 
 /* כותרת ראשית */
 .price-intro h1 {
-    margin: 0 0 16px;
-    color: var(--price-burgundy);
-    font-size: clamp(30px, 5vw, 48px);
-    font-weight: 500;
+    margin: 0 0 16px; /* ביטול השוליים למעלה ובצדדים והוספת 16 פיקסלים למטה */
+    color: var(--price-burgundy); /* הגדרת צבע הכותרת לבורדו */
+    font-size: clamp(30px, 5vw, 48px); /* קביעת גודל גופן גמיש: לפחות 30, בדרך כלל 5% מרוחב החלון ועד 48 פיקסלים */
+    font-weight: 500; /* קביעת עובי גופן בינוני */
 }
 
 /* טקסט הפתיחה */
-.price-intro > p:last-child { margin: 0; font-size: 19px; }
+.price-intro > p:last-child {
+    margin: 0; /* ביטול כל השוליים של הפסקה */
+    font-size: 19px; /* קביעת גודל הגופן ל-19 פיקסלים */
+}
 
 /* אזור המחירון */
-.price-section { padding: 25px 0 70px; text-align: center; }
+.price-section {
+    padding: 25px 0 70px; /* יצירת רווח פנימי של 25 פיקסלים למעלה ו-70 למטה ללא רווח בצדדים */
+    text-align: center; /* יישור התוכן למרכז */
+}
 
 /* כותרת אזור המחירון */
 .price-section h2 {
-    margin: 0 0 10px;
-    color: var(--price-burgundy);
-    font-size: 32px;
-    font-weight: 500;
+    margin: 0 0 10px; /* ביטול השוליים למעלה ובצדדים והוספת 10 פיקסלים למטה */
+    color: var(--price-burgundy); /* הגדרת צבע הכותרת לבורדו */
+    font-size: 32px; /* קביעת גודל הגופן ל-32 פיקסלים */
+    font-weight: 500; /* קביעת עובי גופן בינוני */
 }
 
 /* תת-כותרת */
-.price-subtitle { margin: 0 0 35px; font-size: 17px; }
+.price-subtitle {
+    margin: 0 0 35px; /* ביטול השוליים למעלה ובצדדים והוספת 35 פיקסלים למטה */
+    font-size: 17px; /* קביעת גודל הגופן ל-17 פיקסלים */
+}
 
 /* סידור ארבעת הכרטיסים בשתי עמודות */
 .price-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
-    text-align: right;
+    display: grid; /* הפעלת שיטת הסידור Grid */
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* יצירת שתי עמודות שוות ברוחבן */
+    gap: 28px; /* קביעת רווח של 28 פיקסלים בין הכרטיסים */
+    text-align: right; /* יישור הטקסט בתוך הכרטיסים לימין */
 }
 
 /* העיצוב החיצוני של כרטיס */
 .price-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 390px;
-    padding: 30px;
-    border: 1px solid rgba(167, 44, 62, 0.18);
-    border-radius: 8px;
-    background: var(--price-white);
-    box-shadow: 0 8px 24px rgba(80, 45, 35, 0.07);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex; /* סידור התוכן בתוך הכרטיס באמצעות Flex */
+    flex-direction: column; /* סידור האלמנטים בתוך הכרטיס בטור */
+    justify-content: space-between; /* יצירת רווח בין החלק העליון לתחתון של הכרטיס */
+    min-height: 390px; /* קביעת גובה מינימלי של 390 פיקסלים */
+    padding: 30px; /* יצירת רווח פנימי של 30 פיקסלים מכל הצדדים */
+    border: 1px solid rgba(167, 44, 62, 0.18); /* הוספת מסגרת דקה בצבע בורדו שקוף */
+    border-radius: 8px; /* עיגול פינות הכרטיס ברדיוס של 8 פיקסלים */
+    background: var(--price-white); /* הגדרת רקע הכרטיס ללבן */
+    box-shadow: 0 8px 24px rgba(80, 45, 35, 0.07); /* הוספת צל עדין מתחת לכרטיס */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* יצירת מעבר הדרגתי של תזוזת הכרטיס והצל במשך 0.3 שניות */
 }
 
 /* אפקט הרמה עדין לכרטיס */
 .price-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 14px 30px rgba(80, 45, 35, 0.13);
+    transform: translateY(-6px); /* הזזת הכרטיס 6 פיקסלים כלפי מעלה במעבר עכבר */
+    box-shadow: 0 14px 30px rgba(80, 45, 35, 0.13); /* העמקת הצל והגדלתו במעבר עכבר */
 }
 
 /* מספר הכרטיס */
-.price-number { color: var(--price-gold); font-size: 15px; font-weight: 700; }
+.price-number {
+    color: var(--price-gold); /* הגדרת צבע המספר לזהב */
+    font-size: 15px; /* קביעת גודל הגופן ל-15 פיקסלים */
+    font-weight: 700; /* קביעת עובי גופן מודגש */
+}
 
 /* כותרת סוג הצילום */
 .price-card h3 {
-    margin: 12px 0 8px;
-    color: var(--price-burgundy);
-    font-size: 27px;
-    font-weight: 500;
+    margin: 12px 0 8px; /* יצירת רווח של 12 פיקסלים למעלה ו-8 למטה */
+    color: var(--price-burgundy); /* הגדרת צבע הכותרת לבורדו */
+    font-size: 27px; /* קביעת גודל הגופן ל-27 פיקסלים */
+    font-weight: 500; /* קביעת עובי גופן בינוני */
 }
 
 /* תיאור סוג הצילום */
-.price-card-top > p { margin: 0; line-height: 1.7; }
+.price-card-top > p {
+    margin: 0; /* ביטול השוליים של הפסקה */
+    line-height: 1.7; /* הגדלת המרווח האנכי בין שורות הטקסט */
+}
 
 /* אזור פרטי החבילה */
 .price-details {
-    margin: 22px 0;
-    padding-top: 18px;
-    border-top: 1px solid rgba(167, 44, 62, 0.18);
+    margin: 22px 0; /* יצירת שוליים של 22 פיקסלים למעלה ולמטה */
+    padding-top: 18px; /* יצירת רווח פנימי של 18 פיקסלים מעל התוכן */
+    border-top: 1px solid rgba(167, 44, 62, 0.18); /* הוספת קו הפרדה דק ושקוף בחלק העליון */
 }
 
 /* שורת המחיר */
-.price-value { margin: 0 0 12px; color: var(--price-burgundy); font-size: 19px; }
+.price-value {
+    margin: 0 0 12px; /* ביטול השוליים למעלה והוספת 12 פיקסלים למטה */
+    color: var(--price-burgundy); /* הגדרת צבע המחיר לבורדו */
+    font-size: 19px; /* קביעת גודל הגופן ל-19 פיקסלים */
+}
 
 /* צבע המחיר שממתין להשלמה */
-.price-value strong { color: var(--price-brown); }
+.price-value strong {
+    color: var(--price-brown); /* הגדרת צבע הטקסט המודגש לחום */
+}
 
 /* רשימת הפרטים */
-.price-details ul { margin: 0; padding-right: 20px; line-height: 1.9; }
+.price-details ul {
+    margin: 0; /* ביטול השוליים החיצוניים של הרשימה */
+    padding-right: 20px; /* הוספת רווח פנימי של 20 פיקסלים בצד ימין */
+    line-height: 1.9; /* הגדלת המרווח בין שורות הרשימה */
+}
 
 /* כפתור יצירת קשר */
 .price-card-button {
-    display: inline-block;
-    align-self: flex-start;
-    padding: 11px 22px;
-    border: 1px solid var(--price-burgundy);
-    border-radius: 4px;
-    background: var(--price-burgundy);
-    color: var(--price-white);
-    text-decoration: none;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    display: inline-block; /* מאפשר להגדיר לכפתור מידות ורווחים תוך שמירה על התנהגות של אלמנט בשורה */
+    align-self: flex-start; /* הצמדת הכפתור לתחילת הציר האופקי של הכרטיס */
+    padding: 11px 22px; /* יצירת רווח פנימי של 11 פיקסלים למעלה ולמטה ו-22 בצדדים */
+    border: 1px solid var(--price-burgundy); /* הוספת מסגרת דקה בצבע בורדו */
+    border-radius: 4px; /* עיגול פינות הכפתור ברדיוס של 4 פיקסלים */
+    background: var(--price-burgundy); /* הגדרת צבע הרקע של הכפתור לבורדו */
+    color: var(--price-white); /* הגדרת צבע הטקסט ללבן */
+    text-decoration: none; /* הסרת הקו התחתון של הקישור */
+    transition: background-color 0.3s ease, color 0.3s ease; /* יצירת מעבר הדרגתי של צבע הרקע והטקסט במשך 0.3 שניות */
 }
 
 /* מצב הכפתור במעבר עכבר */
 .price-card-button:hover {
-    background: var(--price-white);
-    color: var(--price-burgundy);
+    background: var(--price-white); /* שינוי צבע הרקע ללבן במעבר עכבר */
+    color: var(--price-burgundy); /* שינוי צבע הטקסט לבורדו במעבר עכבר */
 }
 
 /* אזור יצירת הקשר התחתון */
 .price-note {
-    margin: 0 0 70px;
-    padding: 35px 20px;
-    border-top: 1px solid var(--price-gold);
-    border-bottom: 1px solid var(--price-gold);
-    text-align: center;
+    margin: 0 0 70px; /* ביטול השוליים למעלה ובצדדים והוספת 70 פיקסלים למטה */
+    padding: 35px 20px; /* יצירת רווח פנימי של 35 פיקסלים למעלה ולמטה ו-20 בצדדים */
+    border-top: 1px solid var(--price-gold); /* הוספת קו הפרדה זהוב בחלק העליון */
+    border-bottom: 1px solid var(--price-gold); /* הוספת קו הפרדה זהוב בחלק התחתון */
+    text-align: center; /* יישור התוכן למרכז */
 }
 
 /* טקסט אזור יצירת הקשר */
-.price-note p { margin: 0 0 15px; font-size: 20px; }
+.price-note p {
+    margin: 0 0 15px; /* ביטול השוליים למעלה ובצדדים והוספת 15 פיקסלים למטה */
+    font-size: 20px; /* קביעת גודל הגופן ל-20 פיקסלים */
+}
 
 /* קישור יצירת קשר */
-.price-note a { color: var(--price-burgundy); font-weight: 700; }
+.price-note a {
+    color: var(--price-burgundy); /* הגדרת צבע הקישור לבורדו */
+    font-weight: 700; /* קביעת עובי גופן מודגש */
+}
 
 /* תחתית הדף */
 .price-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    padding: 22px 6%;
-    background: var(--price-burgundy);
-    color: var(--price-white);
+    display: flex; /* סידור האלמנטים בתחתית באמצעות Flex */
+    justify-content: space-between; /* הצמדת האלמנטים לשני הצדדים עם רווח ביניהם */
+    align-items: center; /* יישור האלמנטים למרכז מבחינה אנכית */
+    gap: 20px; /* קביעת רווח של 20 פיקסלים בין האלמנטים */
+    padding: 22px 6%; /* יצירת רווח פנימי של 22 פיקסלים למעלה ולמטה ו-6% בצדדים */
+    background: var(--price-burgundy); /* הגדרת צבע הרקע לבורדו */
+    color: var(--price-white); /* הגדרת צבע הטקסט ללבן */
 }
 
 /* איפוס רווחי הפסקה בתחתית */
-.price-footer p { margin: 0; }
+.price-footer p {
+    margin: 0; /* ביטול השוליים של הפסקאות */
+}
 
 /* קישור בתחתית */
-.price-footer a { color: var(--price-white); }
+.price-footer a {
+    color: var(--price-white); /* הגדרת צבע הקישור ללבן */
+}
 
 /* אנימציית הופעה עדינה */
 @keyframes price-fade-in {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0; /* התחלת האנימציה כשהאלמנט שקוף לחלוטין */
+        transform: translateY(15px); /* התחלת האנימציה כשהאלמנט נמצא 15 פיקסלים מתחת למקומו */
+    }
+    to {
+        opacity: 1; /* סיום האנימציה כשהאלמנט מופיע במלואו */
+        transform: translateY(0); /* החזרת האלמנט למיקומו המקורי */
+    }
 }
 
 /* התאמה למסכים בינוניים */
 @media (max-width: 800px) {
-    .price-grid { grid-template-columns: 1fr; }
-    .price-card { min-height: 0; }
+    .price-grid {
+        grid-template-columns: 1fr; /* הצגת הכרטיסים בעמודה אחת במקום בשתי עמודות */
+    }
+
+    .price-card {
+        min-height: 0; /* ביטול הגובה המינימלי של הכרטיס כדי שיתאים לתוכן */
+    }
 }
 
 /* התאמה למסכים קטנים */
 @media (max-width: 600px) {
-    .price-header, .price-footer {
-        flex-direction: column;
-        text-align: center;
+    .price-header,
+    .price-footer {
+        flex-direction: column; /* סידור האלמנטים בסרגל ובתחתית בטור במקום בשורה */
+        text-align: center; /* יישור הטקסט למרכז */
     }
-    .price-nav { justify-content: center; gap: 14px; }
-    .price-intro { padding: 50px 10px 35px; }
-    .price-card { padding: 23px; }
+
+    .price-nav {
+        justify-content: center; /* מיקום קישורי הניווט במרכז */
+        gap: 14px; /* הקטנת הרווח בין קישורי הניווט ל-14 פיקסלים */
+    }
+
+    .price-intro {
+        padding: 50px 10px 35px; /* הקטנת הרווחים הפנימיים באזור הפתיחה במסכים קטנים */
+    }
+
+    .price-card {
+        padding: 23px; /* הקטנת הרווח הפנימי בכרטיסים ל-23 פיקסלים */
+    }
 }

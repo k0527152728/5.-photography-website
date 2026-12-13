@@ -64,6 +64,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: sticky; /* השארת הכותרת העליונה צמודה למסך בזמן הגלילה */
+    top: 0; /* הצמדת הכותרת לקצה העליון של המסך */
+    z-index: 10;
 }
 
 /* עיצוב שם הסטודיו */
